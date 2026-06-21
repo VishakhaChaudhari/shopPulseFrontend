@@ -1,0 +1,21 @@
+@use "shared" as *;
+
+.shipping {
+  .shipping-wrap {
+    width: min(100%, 480px);
+  }
+
+  .shipping-shell {
+    width: 100%;
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .auth-panel select.select-placeholder {
+    color: $muted;
+  }
+
+  .auth-panel select option {
+    color: #111827;
+  }
+}

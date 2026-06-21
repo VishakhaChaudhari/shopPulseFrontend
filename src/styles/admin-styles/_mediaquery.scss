@@ -1,0 +1,274 @@
+@use "../shared" as *;
+
+@media screen and (width<= 1200px) {
+  .dashboard {
+    .widget-container,
+    .graph-container,
+    .transaction-container {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .graph-container {
+      padding: 2rem 0;
+    }
+    .transaction-container {
+      padding: 2rem 0;
+      height: unset;
+    }
+  }
+
+  .product-management {
+    padding: 2rem;
+  }
+}
+
+@media screen and (width<= 1100px) {
+  .home {
+    > div {
+      flex-direction: column;
+      > aside {
+        width: 100%;
+        > ul {
+          flex-direction: row;
+          overflow: auto;
+        }
+      }
+    }
+  }
+
+  .admin-container {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: unset;
+
+    > .admin-mobile-bar {
+      display: none;
+    }
+
+    > aside.admin-sidebar--mobile {
+      grid-row: unset;
+    }
+
+    > main {
+      grid-row: unset;
+      padding-inline: 1rem;
+    }
+  }
+  .product-details {
+    padding: 2rem;
+    > main {
+      flex-direction: column;
+      > section {
+        &:first-of-type {
+          width: 100%;
+          padding: 1rem;
+
+          > div > div:first-child {
+            max-height: min(22rem, 55vw);
+          }
+        }
+        &:last-of-type {
+          width: 100%;
+          padding: 1rem;
+          h1 {
+            font-size: 2.5rem;
+            margin: 1rem 0;
+          }
+          code {
+            font-size: 1rem;
+            padding: 0.25rem 0.5rem;
+          }
+          article {
+            margin: 1rem 0;
+            > div {
+              button {
+                font-size: 1rem;
+              }
+            }
+            button {
+              padding: 0.5rem;
+              font-size: 1rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (width<= 768px) {
+  .our-clients {
+    padding: 2rem;
+  }
+
+  .our-services {
+    padding: 2rem;
+    > ul {
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      > li {
+        > section {
+          > h3 {
+            font-size: 1.2rem;
+          }
+          > p {
+            font-size: 0.8rem;
+          }
+        }
+      }
+    }
+  }
+
+  .footer {
+    .footer-row {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .footer-col h4 {
+      &:after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    .social-links {
+      align-items: center;
+    }
+  }
+
+  .cart {
+    display: block;
+    padding: 1.25rem 1rem;
+
+    > main {
+      width: 100%;
+      padding: 0;
+    }
+    > aside {
+      width: 100%;
+      margin-top: 1.5rem;
+      position: static;
+    }
+  }
+
+  .cart-item {
+    width: 100%;
+    gap: 1rem;
+
+    > img {
+      width: 5rem;
+      height: 5rem;
+    }
+  }
+
+  .product-search-page {
+    display: block;
+    padding: 1rem;
+
+    > aside {
+      min-width: 0;
+      margin-bottom: 1.5rem;
+      > h2 {
+        @include heading(0, 800, none);
+        font-size: 1.2rem;
+      }
+    }
+    > main {
+      > input {
+        width: 100%;
+      }
+
+      .search-product-list {
+        justify-content: center;
+      }
+    }
+  }
+}
+
+@media screen and (width<= 600px) {
+  .header {
+    justify-content: space-between;
+    gap: 0.25rem;
+    padding-inline: 0.6rem;
+
+    .header-logo {
+      > img {
+        width: 7.5rem;
+        height: 2.5rem;
+      }
+    }
+
+    .header-links {
+      gap: 0.25rem;
+    }
+
+    .header-icon-link,
+    .header-cart {
+      padding: 0.45rem;
+      font-size: 1rem;
+    }
+
+    .header-user-btn {
+      @include square(2rem);
+      font-size: 0.9rem;
+    }
+
+    a,
+    button {
+      font-size: 0.85rem;
+      padding: 0.45rem 0.5rem;
+    }
+  }
+
+  .home {
+    > h1 {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+  }
+
+  .product-card {
+    width: min(100%, 20rem);
+  }
+
+  .product-details {
+    > main {
+      flex-direction: column;
+      > section {
+        &:last-of-type {
+          flex-direction: column;
+          display: flex;
+          align-items: center;
+          article {
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+          }
+        }
+      }
+    }
+  }
+
+  .product-management {
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    > section {
+      max-width: 400px;
+    }
+  }
+
+  .admin-coupon-page {
+    .form-row {
+      flex-direction: column;
+    }
+
+    .coupon-options {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+  }
+}

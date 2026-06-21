@@ -1,0 +1,194 @@
+@use "sass:color";
+@use "shared" as *;
+
+.cart {
+  padding: clamp(1rem, 4vw, 3rem);
+  @include flex(row, unset, flex-start, clamp(1rem, 4vw, 3rem));
+  min-height: calc(100vh - 4rem);
+
+  > main {
+    width: 68%;
+    padding: 1rem;
+    border-radius: 8px;
+    > h1 {
+      @include heading(0, 800, none);
+      text-align: center;
+    }
+    overflow-y: auto;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  > aside {
+    width: 32%;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    @include flex(column, center, stretch, 1.2rem);
+    position: sticky;
+    top: 6rem;
+    border: 1px solid $border;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.76);
+    box-shadow: $shadow;
+    > input {
+      padding: 1rem;
+      border: 1px solid $border;
+      outline: none;
+      border-radius: 8px;
+      margin-top: 2rem;
+      background: rgba(255, 250, 240, 0.78);
+      font: inherit;
+    }
+    > p {
+      font-size: 1.1rem;
+      @include flex(row, space-between, center);
+      color: $muted;
+
+      b {
+        color: $color2;
+        font-size: 1.2rem;
+      }
+    }
+
+    > a {
+      background-color: $color4;
+      padding: 1rem;
+      text-decoration: none;
+      color: white;
+      @include flex;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      font-weight: 800;
+      border-radius: 999px;
+      box-shadow: 0 16px 32px rgba(255, 107, 74, 0.22);
+      &:hover {
+        background-color: color.adjust($color4, $lightness: -4%);
+      }
+    }
+
+    > span {
+      margin-top: -1rem;
+      @include flex(row, center, center, 5px);
+      > code {
+        font-weight: 900;
+        align-self: flex-end;
+      }
+    }
+  }
+}
+
+.cart-item {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  @include flex(row, flex-start, center, clamp(1rem, 3vw, 2rem));
+  border: 1px solid $border;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: $softShadow;
+  > img {
+    width: 8.5rem;
+    height: 8.5rem;
+    flex-shrink: 0;
+    object-fit: contain;
+    border-radius: 6px;
+    background: $color5;
+    padding: 0.35rem;
+  }
+
+  > article {
+    @include flex(column, center, flex-start, 0.25rem);
+    a {
+      font-size: 1.2rem;
+      color: $color2;
+      font-weight: 800;
+      &:hover {
+        color: $color3;
+      }
+    }
+
+    span {
+      font-weight: 700;
+    }
+  }
+
+  > div,
+  &__qty {
+    margin-left: auto;
+    @include flex;
+    button {
+      border: none;
+      @include square(2rem);
+      border-radius: 50%;
+      @include flex;
+      cursor: pointer;
+      font-size: 1.2rem;
+      background-color: $color5;
+      color: $color2;
+      &:hover {
+        background-color: $color3;
+        color: white;
+      }
+    }
+  }
+
+  > button,
+  &__remove {
+    border: none;
+    background-color: transparent;
+    @include flex;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: $muted;
+    &:hover {
+      color: #d94832;
+    }
+  }
+}
+
+@media screen and (width <= 600px) {
+  .cart {
+    padding: 1rem 0.85rem;
+  }
+
+  .cart-item {
+    display: grid;
+    grid-template-columns: 4.75rem 1fr auto;
+    grid-template-areas:
+      "thumb info remove"
+      "thumb actions remove";
+    align-items: center;
+    column-gap: 0.85rem;
+    row-gap: 0.65rem;
+    padding: 0.85rem 1rem;
+
+    > img {
+      grid-area: thumb;
+      width: 4.75rem;
+      height: 4.75rem;
+    }
+
+    > article {
+      grid-area: info;
+      align-self: start;
+
+      a {
+        font-size: 1rem;
+        line-height: 1.35;
+      }
+    }
+
+    > div,
+    &__qty {
+      grid-area: actions;
+      margin-left: 0;
+      justify-content: flex-start;
+      gap: 0.35rem;
+    }
+
+    > button,
+    &__remove {
+      grid-area: remove;
+      align-self: center;
+    }
+  }
+}
