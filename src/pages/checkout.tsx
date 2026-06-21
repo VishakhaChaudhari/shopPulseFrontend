@@ -5,7 +5,7 @@ import {
   useStripe,
 } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { FiArrowRight } from "react-icons/fi";
 import { useDispatch, useSelector } from "react-redux";
@@ -56,8 +56,21 @@ const CheckOutForm = () => {
 
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [isPaymentReady, setIsPaymentReady] = useState<boolean>(false);
+  const [paymentLoadError, setPaymentLoadError] = useState<string>("");
 
   const [newOrder] = useNewOrderMutation();
+
+  useEffect(() => {
+    if (isPaymentReady || paymentLoadError) return;
+
+    const timeoutId = window.setTimeout(() => {
+      setPaymentLoadError(
+        "Payment form is taking too long to load. Please refresh and try again."
+      );
+    }, 15000);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [isPaymentReady, paymentLoadError]);
 
   const submitHandler = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -119,7 +132,9 @@ const CheckOutForm = () => {
     }
   };
 
-  const buttonLabel = isProcessing
+  const buttonLabel = paymentLoadError
+    ? "Payment unavailable"
+    : isProcessing
     ? "Processing..."
     : isPaymentReady
     ? "Pay Now"
@@ -138,13 +153,30 @@ const CheckOutForm = () => {
 
             <form onSubmit={submitHandler}>
               <div className="checkout-payment">
-                <PaymentElement onReady={() => setIsPaymentReady(true)} />
+                <PaymentElement
+                  onReady={() => {
+                    setPaymentLoadError("");
+                    setIsPaymentReady(true);
+                  }}
+                  onLoadError={(event) => {
+                    const message =
+                      event.error.message ||
+                      "Payment form failed to load. Please check payment settings.";
+
+                    setIsPaymentReady(false);
+                    setPaymentLoadError(message);
+                    toast.error(message);
+                  }}
+                />
               </div>
+              {paymentLoadError && (
+                <p className="checkout-error">{paymentLoadError}</p>
+              )}
 
               <button
                 className="auth-submit"
                 type="submit"
-                disabled={isProcessing || !isPaymentReady}
+                disabled={isProcessing || !isPaymentReady || !!paymentLoadError}
               >
                 <span>{buttonLabel}</span>
                 <FiArrowRight />
