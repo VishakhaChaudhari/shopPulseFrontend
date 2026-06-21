@@ -66,6 +66,79 @@
       }
     }
 
+    .apply-coupon-btn {
+      width: 100%;
+      border: 1px solid rgba(255, 107, 74, 0.4);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      background: rgba(255, 107, 74, 0.1);
+      color: $color4;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+
+      &:hover {
+        background: rgba(255, 107, 74, 0.1);
+        border-color: rgba(255, 107, 74, 0.4);
+        color: $color4;
+        transform: none;
+      }
+
+      &:active {
+        background: rgba(255, 107, 74, 0.1);
+        border-color: rgba(255, 107, 74, 0.4);
+        color: $color4;
+      }
+    }
+
+    .coupon-saved-card {
+      @include flex(column, flex-start, stretch, 0.55rem);
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(255, 107, 74, 0.22);
+      border-radius: 8px;
+      background: rgba(255, 107, 74, 0.08);
+    }
+
+    .saved-amount {
+      color: #d94832;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .coupon-code-applied {
+      color: $muted;
+      font-size: 0.9rem;
+
+      code {
+        color: $color2;
+        font-weight: 900;
+        letter-spacing: 0;
+      }
+    }
+
+    .remove-coupon-btn {
+      align-self: flex-start;
+      border: none;
+      padding: 0;
+      background: transparent;
+      color: #d94832;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 0.2rem;
+      cursor: pointer;
+
+      &:hover {
+        color: color.adjust(#d94832, $lightness: -8%);
+      }
+    }
+
     > span {
       margin-top: -1rem;
       @include flex(row, center, center, 5px);
@@ -74,6 +147,105 @@
         align-self: flex-end;
       }
     }
+  }
+}
+
+.coupon-modal {
+  width: min(28rem, calc(100vw - 2rem));
+  border: 1px solid rgba(255, 107, 74, 0.22);
+  border-radius: 8px;
+  padding: 2rem;
+  margin: auto;
+  color: $color2;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 250, 246, 0.96)),
+    $color1;
+  box-shadow: 0 28px 80px rgba(32, 49, 46, 0.24);
+
+  &::backdrop {
+    background: rgba(22, 21, 19, 0.38);
+    backdrop-filter: blur(4px);
+  }
+
+  h2 {
+    margin-bottom: 0.5rem;
+    padding-right: 2rem;
+    color: $color2;
+    font-size: clamp(1.35rem, 4vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  &__hint {
+    margin-bottom: 1.25rem;
+    max-width: 22rem;
+    color: $muted;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  &__close {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    @include square(2.25rem);
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 107, 74, 0.12);
+    color: $color4;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+
+    &:hover {
+      background: $color4;
+      color: white;
+    }
+  }
+
+  &__form {
+    @include flex(column, flex-start, stretch, 0.85rem);
+
+    input {
+      width: 100%;
+      border: 1px dashed rgba(255, 107, 74, 0.45);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      outline: none;
+      background: white;
+      color: $color2;
+      font: inherit;
+
+      &:focus {
+        border-color: $color4;
+        box-shadow: none;
+      }
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.9rem 1rem;
+      background: $color4;
+      color: white;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(255, 107, 74, 0.2);
+
+      &:hover {
+        background: color.adjust($color4, $lightness: -4%);
+      }
+    }
+  }
+
+  &__error {
+    padding: 0.65rem 0.8rem;
+    border-radius: 8px;
+    background: rgba(217, 72, 50, 0.1);
+    color: #d94832;
+    font-size: 0.9rem;
+    font-weight: 700;
   }
 }
 
@@ -148,6 +320,21 @@
 @media screen and (width <= 600px) {
   .cart {
     padding: 1rem 0.85rem;
+    @include flex(column, unset, stretch, 1rem);
+
+    > main,
+    > aside {
+      width: 100%;
+    }
+
+    > main {
+      padding: 0;
+    }
+
+    > aside {
+      position: static;
+      padding: 1.25rem;
+    }
   }
 
   .cart-item {

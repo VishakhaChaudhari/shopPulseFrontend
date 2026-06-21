@@ -136,6 +136,10 @@ const Cart = () => {
           X
         </button>
         <h2>Apply Coupon Code</h2>
+        <p className="coupon-modal__hint">
+          Enter a valid coupon code to unlock your discount. The offer will be
+          applied instantly to your order total.
+        </p>
         <form onSubmit={handleApplyCoupon} className="coupon-modal__form">
           <input
             type="text"
@@ -156,4 +160,3 @@ const Cart = () => {
 };
 
 export default Cart;
-
