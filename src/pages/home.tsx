@@ -178,7 +178,7 @@ const Home = () => {
             ) : (
               categoriesData?.categories.map((cat) => (
                 <Link
-                  to={`/search?category=${cat.name.toLowerCase()}`}
+                  to={`/search?category=${encodeURIComponent(cat.name.toLowerCase())}`}
                   className="category-card"
                   key={cat._id}
                 >

@@ -14,7 +14,8 @@ import { addToCart } from "../redux/reducer/cartReducer";
 import { CustomError } from "../types/api-types";
 import { CartItem } from "../types/types";
 
-const DEFAULT_MAX_PRICE = 100000;
+const DEFAULT_MAX_PRICE = 200000;
+const DEBOUNCE_DELAY_MS = 400;
 
 const Search = () => {
   const [searchParams] = useSearchParams();
@@ -26,8 +27,10 @@ const Search = () => {
   } = useCategoriesQuery("");
 
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [sort, setSort] = useState("");
   const [maxPrice, setMaxPrice] = useState(DEFAULT_MAX_PRICE);
+  const [debouncedMaxPrice, setDebouncedMaxPrice] = useState(DEFAULT_MAX_PRICE);
   const [category, setCategory] = useState("");
   const [page, setPage] = useState(1);
 
@@ -35,18 +38,36 @@ const Search = () => {
     const categoryParam = searchParams.get("category");
     if (!categoryParam || !categoriesResponse?.categories.length) return;
 
+    const normalize = (str: string) =>
+      str.toLowerCase().replace(/&&/g, "&").replace(/\s+/g, " ").trim();
+
+    const normalizedParam = normalize(categoryParam);
+
     const matchedCategory = categoriesResponse.categories.find(
-      (item) => item.name.toLowerCase() === categoryParam.toLowerCase()
+      (item) =>
+        item._id === categoryParam ||
+        normalize(item.name) === normalizedParam ||
+        normalize(item.name).includes(normalizedParam) ||
+        normalizedParam.includes(normalize(item.name))
     );
 
     if (matchedCategory) {
       setCategory(matchedCategory._id);
+      setPage(1);
     }
   }, [categoriesResponse, searchParams]);
 
   useEffect(() => {
-    setPage(1);
-  }, [search, sort, category, maxPrice]);
+    if (search === debouncedSearch && maxPrice === debouncedMaxPrice) return;
+
+    const timer = window.setTimeout(() => {
+      setDebouncedSearch(search);
+      setDebouncedMaxPrice(maxPrice);
+      setPage(1);
+    }, DEBOUNCE_DELAY_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [search, maxPrice, debouncedSearch, debouncedMaxPrice]);
 
   const {
     isLoading: productLoading,
@@ -54,11 +75,11 @@ const Search = () => {
     isError: productIsError,
     error: productError,
   } = useSearchProductsQuery({
-    search,
+    search: debouncedSearch,
     sort,
     category,
     page,
-    price: maxPrice,
+    price: debouncedMaxPrice,
   });
 
   const dispatch = useDispatch();
@@ -93,6 +114,8 @@ const Search = () => {
     setSort("");
     setCategory("");
     setMaxPrice(DEFAULT_MAX_PRICE);
+    setDebouncedMaxPrice(DEFAULT_MAX_PRICE);
+    setPage(1);
   };
 
   const sortOptions = [
@@ -120,7 +143,10 @@ const Search = () => {
             value={sort}
             options={sortOptions}
             placeholder="Default"
-            onChange={setSort}
+            onChange={(value) => {
+              setSort(value);
+              setPage(1);
+            }}
           />
         </label>
 
@@ -142,7 +168,10 @@ const Search = () => {
             value={category}
             options={categoryOptions}
             placeholder="All categories"
-            onChange={setCategory}
+            onChange={(value) => {
+              setCategory(value);
+              setPage(1);
+            }}
           />
         </label>
 
